@@ -8,7 +8,7 @@ with status as (
             - count(*) filter (where activity = 'Cancel Goods Receipt') as net_receipts,
         count(*) filter (where activity = 'Record Invoice Receipt')
             - count(*) filter (where activity = 'Cancel Invoice Receipt') as net_invoices,
-        arg_max(value_eur, event_number) filter (where activity = 'Record Invoice Receipt') as invoice_value_eur,
+
         min(event_date) filter (where is_payment) as first_payment_date,
         coalesce(bool_or(is_payment), false) as is_paid
     from {{ ref('fct_item_events') }}

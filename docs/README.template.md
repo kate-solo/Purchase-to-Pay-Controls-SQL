@@ -11,8 +11,9 @@ For services it is {{service_share_failing|.0%}}; for standard goods it is {{sta
 
 ## What I would recommend
 
-1. **Fix service purchasing first.** In {{service_share_c6|.0%}} of paid service items one person did two steps that should be separate, usually ordering
-   and confirming receipt. A second person should confirm the work.
+1. **Start with services.** In {{service_share_c6|.0%}} of paid service items one person did two steps that should be separate, usually ordering the work and
+   confirming it was done. Many companies accept that for services, because the person who ordered is the one who can judge the work. Then set a
+   value above which a second person must confirm.
 2. **Lock the order once an invoice is open.** On {{c4_items|,d}} items the price or quantity was changed while an invoice was on the books. The proper
    route is to cancel the invoice, correct the order and book again.
 3. **Review by value, not from the top of the list.** 100 items hold {{top100_share_of_value|.0%}} of the order value on the exception list.
@@ -24,7 +25,7 @@ Some controls already work. Only {{c3_items|d}} items were paid with no goods on
 
 | | Control | An item fails when | Items | Order value* |
 |---|---|---|---|---|
-| C1 | Three-way match | it has more invoices than goods receipts, or an invoice value above the order value | {{c1_items|,d}} | €{{c1_value_m|.1f}} m |
+| C1 | Three-way match | it has more invoices than goods receipts | {{c1_items|,d}} | €{{c1_value_m|.1f}} m |
 | C2 | Invoice before order | the supplier's invoice is dated before the order | {{c2_items|,d}} | €{{c2_value_m|.1f}} m |
 | C3 | Paid without goods | no goods receipt was open at the moment of payment | {{c3_items|,d}} | €{{c3_value_m|.1f}} m |
 | C4 | Changed after invoice | price or quantity changed while an invoice was open | {{c4_items|,d}} | €{{c4_value_m|.1f}} m |
@@ -69,7 +70,9 @@ DuckDB + dbt; all calculations are SQL. Each control is one short file in [`mode
 ## Limits
 
 - An exception is a reason to look, not proof of a mistake or of fraud. There may be approvals outside this log.
-- The log has no invoice numbers and no amount per invoice, so matching uses counts and the item value, and duplicates cannot be proven.
+- The log has no invoice numbers and no amount per invoice, so C1 compares counts, not amounts, and duplicates cannot be proven.
+- On {{value_jump_items|,d}} paid items the log shows a higher item value on the invoice row. I do not count this: it is a whole multiple of the order value and is back to
+  the order value at payment ([check](models/analysis/value_jump_check.sql)), so it looks like a trace of the data export. Counted, the headline would be {{share_failing_with_value_jumps|.1%}}.
 - With possible duplicates included, the headline would be {{share_failing_with_duplicate_leads|.1%}}.
 - {{payments_without_person|,d}} items have a payment without a recorded person, so segregation of duties is undercounted.
 - {{impossible_invoice_dates|d}} items have an invoice date more than a year before the order (some from 1948). I treat these as typing errors, not early invoices.

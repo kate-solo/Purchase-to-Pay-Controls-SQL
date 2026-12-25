@@ -1,7 +1,7 @@
 item_id,vendor,item_type,item_category,expected_control,story,steps
 P01_1,PV01,Standard,before GR,C1,two invoices for one delivery,PO 03-01 a | GR 03-05 b | VI 03-06 | IR 03-08 c | CL 03-20 d | VI 03-10 | IR 03-12 c
 P02_1,PV02,Standard,after GR,C1,three invoices for two deliveries,PO 03-01 a | GR 03-05 b | GR 03-06 b | VI 03-07 | IR 03-08 c | IR 03-09 c | IR 03-10 c | CL 03-20 d
-P03_1,PV03,Service,after GR,C1,invoice value above order value,PO 03-01 a | GR 03-05 b | VI 03-06 | IR 03-08 c =900 | CL 03-20 d
+P03_1,PV03,Service,after GR,C1,service confirmed once but invoiced twice,PO 03-01 a | GR 03-05 b | VI 03-06 | IR 03-08 c | IR 03-09 c | CL 03-20 d
 P04_1,PV04,Standard,before GR,C1,one of two deliveries was cancelled but both were invoiced,PO 03-01 a | GR 03-05 b | GR 03-06 b | CGR 03-07 b | VI 03-08 | IR 03-09 c | IR 03-10 c | CL 03-20 d
 P05_1,PV05,Standard,before GR,C2,invoice one day before the order,VI 03-01 | PO 03-02 a | GR 03-05 b | IR 03-08 c | CL 03-20 d
 P06_1,PV06,Standard,before GR,C2,invoice three months before the order,VI 01-02 | PO 04-02 a | GR 04-05 b | IR 04-08 c | CL 04-20 d
@@ -27,3 +27,4 @@ P25_1,PV25,Standard,before GR,,clean: supplier invoice on the day of the order,P
 P26_1,PV26,Standard,before GR,,clean: one invoice for three deliveries,PO 03-01 a | GR 03-05 b | GR 03-06 b | GR 03-07 b | VI 03-08 | IR 03-09 c | CL 03-20 d
 P27_1,PV27,Limit,2-way,,clean: limit order needs no goods receipt,PO 03-01 a | VI 03-06 | IR 03-08 c | CL 03-20 d
 P28_1,PV28,Standard,before GR,,clean: same amount and day as P15 but another supplier,PO 03-01 a | GR 03-05 b | VI 03-06 | IR 03-08 c | CL 03-20 d
+P29_1,PV29,Service,after GR,,clean: value shown three times too high on the invoice row only,PO 03-01 a | GR 03-05 b | GR 03-06 b | GR 03-07 b | VI 03-08 | IR 03-09 c =1500 | CL 03-20 d =500

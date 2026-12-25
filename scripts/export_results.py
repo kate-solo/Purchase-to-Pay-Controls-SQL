@@ -23,8 +23,13 @@ for c in con.execute("select lower(control_code), items_failed, share_failed, or
 head |= one("""select max(share_failing) filter (where item_type = 'Service') as service_share_failing,
     max(paid_items) filter (where item_type = 'Service') as service_items,
     max(share_failing) filter (where item_type = 'Standard') as standard_share_failing,
-    max(share_c6) filter (where item_type = 'Service') as service_share_c6,
-    max(share_c1) filter (where item_type = 'Service') as service_share_c1 from exceptions_by_item_type""")
+    max(share_c6) filter (where item_type = 'Service') as service_share_c6 from exceptions_by_item_type""")
+head |= one("select items as value_jump_items, service_items as value_jump_service_items from value_jump_check")
+head |= one("""select count(distinct i.item_id) filter (where e.in_headline or j.item_id is not null) / count(distinct i.item_id) as share_failing_with_value_jumps
+    from dim_purchase_item as i left join fct_control_exceptions as e using (item_id)
+    left join (select distinct v.item_id from fct_item_events as v join dim_purchase_item as d using (item_id)
+               where v.activity = 'Record Invoice Receipt' and v.value_eur > d.order_value_eur and d.matching_rule like '3-way%') as j on i.item_id = j.item_id
+    where i.is_paid""")
 head |= one("select share_of_value as top100_share_of_value from value_concentration where items_opened = 100")
 head |= one("select naive_items as c3_naive_items, correct_items as c3_correct_items from clearing_trap")
 head |= one("""select count(*) filter (where i.net_receipts > 0) / count(*) as c5_share_with_own_goods
@@ -42,7 +47,7 @@ head |= one("select count(expected_control) as planted_errors, count(*) - count(
 (RES / "headline.json").write_text(json.dumps(head, indent=2) + "\n")
 
 for t, order in {"control_summary": "control_code", "exceptions_by_item_type": "paid_items desc", "exception_details": "control_code, items desc",
-                 "value_concentration": "items_opened", "clearing_trap": "1", "check_published_counts": "metric"}.items():
+                 "value_concentration": "items_opened", "clearing_trap": "1", "value_jump_check": "1", "check_published_counts": "metric"}.items():
     con.execute(f"copy (from {t} order by {order}) to '{RES / t}.csv'")
 
 # --- chart: items failing each control ------------------------------------------------------------------------------

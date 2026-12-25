@@ -1,0 +1,7 @@
+control_code,control_name,in_headline,items_tested,items_failed,share_failed,order_value_eur,failed_only_this
+C1,Three-way match fails,true,182395,2795,0.015323884974917075,28526246.0,1905
+C2,Invoice dated before the order,true,182692,3191,0.017466555733146497,41139999.0,2663
+C3,Paid without goods received,true,182395,154,0.000844321390388991,535047.0,89
+C4,Order changed after the invoice,true,182692,3320,0.01817266218553631,96396419.0,2872
+C5,Possible duplicate invoice,false,182692,3464,0.018960874039366804,29845617.0,0
+C6,One person did two conflicting steps,true,182692,5940,0.03251373897050774,112886704.0,4641

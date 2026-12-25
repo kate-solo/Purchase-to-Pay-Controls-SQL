@@ -1,0 +1,8 @@
+purchase_to_pay:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('P2P_DB', 'data/p2p.duckdb') }}"
+      threads: 2
+      settings: {memory_limit: 1200MB}

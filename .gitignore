@@ -1,0 +1,11 @@
+.venv/
+data/raw/
+data/*.duckdb*
+target/
+logs/
+dbt_packages/
+__pycache__/
+.DS_Store
+.user.yml
+INTERVIEW.md
+dbt_internal_packages/

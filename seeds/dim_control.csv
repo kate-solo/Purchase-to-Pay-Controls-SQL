@@ -1,0 +1,7 @@
+control_code,control_name,question,applies_to,in_headline
+C1,Three-way match fails,"Is there an invoice that no goods receipt or order value supports?",3-way items,true
+C2,Invoice dated before the order,"Did the supplier invoice before anyone placed the order?",all paid items,true
+C3,Paid without goods received,"Was the invoice paid while no goods were booked in?",3-way items,true
+C4,Order changed after the invoice,"Was price or quantity changed while an invoice was already on the books?",all paid items,true
+C5,Possible duplicate invoice,"Same supplier, same invoice day, same amount, different order?",all paid items,false
+C6,One person did two conflicting steps,"Did the same person do two steps that should be separate?",all paid items,true

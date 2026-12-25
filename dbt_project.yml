@@ -1,0 +1,13 @@
+name: purchase_to_pay
+version: "1.0.0"
+config-version: 2
+profile: purchase_to_pay
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+models:
+  purchase_to_pay:
+    staging: {+materialized: table}
+    marts: {+materialized: table}
+    controls: {+materialized: table}
+    analysis: {+materialized: table}

@@ -1,0 +1,25 @@
+control_code,detail,items,order_value_eur
+C1,more invoices than goods receipts,1433,15821700.0
+C1,invoice value above order value,1362,12704546.0
+C3,still no goods on the books,130,470891.0
+C3,goods booked in after payment,24,64156.0
+C4,change price,2279,86878939.0
+C4,change quantity,982,8873586.0
+C4,change price and change quantity,59,643894.0
+C5,"same supplier, day and total as another order",3464,29845617.0
+C6,ordered and received,3169,44377453.0
+C6,booked and unblocked the invoice,1102,5781087.0
+C6,booked and paid the invoice,774,22997345.0
+C6,ordered and approved,333,4408121.0
+C6,booked and paid the invoice; booked and unblocked the invoice; unblocked and paid the invoice,237,4768772.0
+C6,unblocked and paid the invoice,109,1144889.0
+C6,booked and paid the invoice; ordered and received,86,13761702.0
+C6,ordered and received; unblocked and paid the invoice,84,1128475.0
+C6,booked and paid the invoice; unblocked and paid the invoice,14,1281997.0
+C6,booked and paid the invoice; booked and unblocked the invoice; ordered and received; unblocked and paid the invoice,7,11481528.0
+C6,ordered and approved; ordered and received,6,86334.0
+C6,booked and unblocked the invoice; ordered and received,6,19366.0
+C6,booked and paid the invoice; booked and unblocked the invoice; ordered and received,4,783135.0
+C6,booked and paid the invoice; booked and unblocked the invoice,4,752744.0
+C6,booked and paid the invoice; ordered and received; unblocked and paid the invoice,3,52329.0
+C6,booked and unblocked the invoice; ordered and approved,2,61427.0

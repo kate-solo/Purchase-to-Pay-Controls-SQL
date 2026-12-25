@@ -1,0 +1,29 @@
+item_id,vendor,item_type,item_category,expected_control,story,steps
+P01_1,PV01,Standard,before GR,C1,two invoices for one delivery,PO 03-01 a | GR 03-05 b | VI 03-06 | IR 03-08 c | CL 03-20 d | VI 03-10 | IR 03-12 c
+P02_1,PV02,Standard,after GR,C1,three invoices for two deliveries,PO 03-01 a | GR 03-05 b | GR 03-06 b | VI 03-07 | IR 03-08 c | IR 03-09 c | IR 03-10 c | CL 03-20 d
+P03_1,PV03,Service,after GR,C1,invoice value above order value,PO 03-01 a | GR 03-05 b | VI 03-06 | IR 03-08 c =900 | CL 03-20 d
+P04_1,PV04,Standard,before GR,C1,one of two deliveries was cancelled but both were invoiced,PO 03-01 a | GR 03-05 b | GR 03-06 b | CGR 03-07 b | VI 03-08 | IR 03-09 c | IR 03-10 c | CL 03-20 d
+P05_1,PV05,Standard,before GR,C2,invoice one day before the order,VI 03-01 | PO 03-02 a | GR 03-05 b | IR 03-08 c | CL 03-20 d
+P06_1,PV06,Standard,before GR,C2,invoice three months before the order,VI 01-02 | PO 04-02 a | GR 04-05 b | IR 04-08 c | CL 04-20 d
+P07_1,PV07,Limit,2-way,C2,early invoice on a limit order,VI 03-01 | PO 03-12 a | IR 03-18 c | CL 03-20 d
+P08_1,PV08,Standard,before GR,C3,paid and never received,PO 03-01 a | VI 03-06 | IR 03-08 c | CL 03-20 d
+P09_1,PV09,Standard,before GR,C3,paid ten days before the goods came,PO 03-01 a | VI 03-06 | IR 03-08 c | CL 03-20 d | GR 03-30 b
+P10_1,PV10,Standard,after GR,C3,goods receipt cancelled before payment,PO 03-01 a | GR 03-05 b | VI 03-06 | IR 03-08 c | CGR 03-10 b | CL 03-20 d
+P11_1,PV11,Third-party,before GR,C3,payment block lifted without goods,PO 03-01 a | VI 03-06 | IR 03-08 c | RPB 03-15 e | CL 03-20 d
+P12_1,PV12,Standard,before GR,C4,price raised after the invoice,PO 03-01 a | GR 03-05 b | VI 03-06 | IR 03-08 c | CP 03-09 a | CL 03-20 d
+P13_1,PV13,Standard,before GR,C4,quantity raised after the invoice,PO 03-01 a | GR 03-05 b | VI 03-06 | IR 03-08 c | CQ 03-09 a | CL 03-20 d
+P14_1,PV14,Standard,after GR,C4,price changed after payment,PO 03-01 a | GR 03-05 b | VI 03-06 | IR 03-08 c | CL 03-20 d | CP 03-25 a
+P15_1,PV15,Standard,before GR,,first order of a duplicate pair,PO 03-01 a | GR 03-05 b | VI 03-06 | IR 03-08 c | CL 03-20 d
+P16_1,PV15,Standard,before GR,C5,same invoice booked on a second order,PO 03-02 a | GR 03-05 b | VI 03-06 | IR 03-08 c | CL 03-20 d
+P17_1,PV17,Standard,before GR,,first order of a pair paid by different people,PO 03-01 a =1200 | GR 03-05 b | VI 03-06 | IR 03-08 c | CL 03-20 d
+P18_1,PV17,Standard,before GR,C5,second order paid a month later,PO 03-02 a =1200 | GR 03-05 b | VI 03-06 | IR 04-08 f | CL 04-20 g
+P19_1,PV19,Standard,before GR,C6,ordered and received by one person,PO 03-01 a | GR 03-05 a | VI 03-06 | IR 03-08 c | CL 03-20 d
+P20_1,PV20,Standard,before GR,C6,booked and paid by one person,PO 03-01 a | GR 03-05 b | VI 03-06 | IR 03-08 c | CL 03-20 c
+P21_1,PV21,Standard,before GR,C6,booked and unblocked by one person,PO 03-01 a | GR 03-05 b | VI 03-06 | IR 03-08 c | RPB 03-15 c | CL 03-20 d
+P22_1,PV22,Standard,before GR,C6,ordered and approved by one person,PO 03-01 a | REL 03-02 a | GR 03-05 b | VI 03-06 | IR 03-08 c | CL 03-20 d
+P23_1,PV23,Standard,before GR,,clean: cancelled invoice cleared before the goods came,PO 03-01 a | VI 03-02 | IR 03-03 c | CIR 03-04 c | CL 03-04 d | GR 03-05 b | VI 03-06 | IR 03-08 c | CL 03-20 d
+P24_1,PV24,Standard,before GR,,clean: invoice cancelled before the price was corrected,PO 03-01 a | GR 03-05 b | VI 03-06 | IR 03-08 c | CIR 03-09 c | CP 03-10 a | IR 03-11 c | CL 03-20 d
+P25_1,PV25,Standard,before GR,,clean: supplier invoice on the day of the order,PO 03-01 a | VI 03-01 | GR 03-05 b | IR 03-08 c | CL 03-20 d
+P26_1,PV26,Standard,before GR,,clean: one invoice for three deliveries,PO 03-01 a | GR 03-05 b | GR 03-06 b | GR 03-07 b | VI 03-08 | IR 03-09 c | CL 03-20 d
+P27_1,PV27,Limit,2-way,,clean: limit order needs no goods receipt,PO 03-01 a | VI 03-06 | IR 03-08 c | CL 03-20 d
+P28_1,PV28,Standard,before GR,,clean: same amount and day as P15 but another supplier,PO 03-01 a | GR 03-05 b | VI 03-06 | IR 03-08 c | CL 03-20 d

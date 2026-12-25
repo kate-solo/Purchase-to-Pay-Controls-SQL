@@ -1,0 +1,18 @@
+version: 2
+models:
+  - name: stg_items
+    columns:
+      - {name: item_id, data_tests: [unique, not_null]}
+      - {name: matching_rule, data_tests: [not_null]}
+  - name: dim_purchase_item
+    columns:
+      - {name: item_id, data_tests: [unique, not_null]}
+      - {name: order_date, data_tests: [not_null]}
+      - {name: order_value_eur, data_tests: [not_null]}
+  - name: fct_item_events
+    columns:
+      - {name: item_id, data_tests: [not_null, {relationships: {arguments: {to: ref('dim_purchase_item'), field: item_id}}}]}
+      - {name: activity, data_tests: [not_null]}
+  - name: fct_control_exceptions
+    columns:
+      - {name: control_code, data_tests: [not_null, {accepted_values: {arguments: {values: [C1, C2, C3, C4, C5, C6]}}}]}
